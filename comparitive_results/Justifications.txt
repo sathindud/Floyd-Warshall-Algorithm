@@ -1,0 +1,49 @@
+PARALLEL IMPLEMENTATION ANALYSIS
+================================
+Analysis was done by using the same input.txt file which is in the root folder and gathering the results from each implenatation
+with diffrent configurations. For speedup calculation uses the serial program execution time as the base time.
+
+According to the results
+MOST APPROPRIATE IMPLEMENTATION IS: CUDA
+
+Justification:
+CUDA is the best implenatation if sufficient computational resources are available because GPU is desined to execute samll
+calculation on large scale. Most of the time GPU is used for matrix calculations in computer graphics rendering programs.
+Here also the floyd warshall algorithm ultimately gives a metrix calculations to get the final results. Therefore CUDA
+gives the fastest execution time.  
+
+
+OPENMP (Shared Memory)
+----------------------
+Strengths:
+  - Lowest overhead at small thread counts (fastest at 1-2 threads)
+  - Ideal for quick parallelisation of loops
+  - Low latency for fork-join patterns
+ 
+Weaknesses:
+  - Limited to the number of CPU cores on a single machine
+  - Memory bandwidth becomes a bottleneck with shared cache 
+ 
+MPI (Distributed Memory)
+------------------------
+Strengths:
+  - Consistent, monotonically improving performance across all process counts
+  - Scales across multiple nodes, not limited to one machine
+  - No false sharing; each process has its own memory space
+  - Stable and predictable with no performance regression
+ 
+Weaknesses:
+  - Communication overhead grows with process count; speedup flattens between 4-8
+  - Requires explicit data decomposition and message passing (more complex to code)
+
+ 
+CUDA (GPU Parallelism)
+----------------------
+Strengths:
+  - Best absolute performance at scale 
+  - Near-linear scaling trend suits highly data-parallel algorithms
+  - Exploits thousands of CUDA cores simultaneously
+ 
+Weaknesses:
+  - Requires dedicated GPU hardware, not portable to CPU-only systems
+ 

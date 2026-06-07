@@ -1,0 +1,19 @@
+{
+  "benchmarks": [
+    {
+      "threads": 1,
+      "execution_time": 1.0727,
+      "speedup": 0.7503
+    },
+    {
+      "threads": 4,
+      "execution_time": 0.2625,
+      "speedup": 3.0658
+    },
+    {
+      "threads": 16,
+      "execution_time": 0.0732,
+      "speedup": 11.0013
+    }
+  ]
+}
